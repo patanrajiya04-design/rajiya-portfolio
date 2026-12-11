@@ -77,10 +77,9 @@ h3 { font: 800 30px/1.15 var(--display); }
 .card-body { padding: 24px; }
 .photo {
   display: flex; align-items: center; justify-content: center;
-  width: 150px; aspect-ratio: 4 / 5; margin: 0 auto 16px;
+  width: 150px; height: auto; aspect-ratio: 4 / 5; margin: 0 auto 16px;
   object-fit: cover; filter: grayscale(1);
-  background: #d9d9d9; color: #333333;
-  font: 900 56px var(--display);
+  background: #d9d9d9;
 }
 .name { margin-bottom: 12px; text-align: center; font: 900 34px/1.1 var(--display); }
 .card dl div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-bottom: 1px solid #cccccc; font-size: 15px; }

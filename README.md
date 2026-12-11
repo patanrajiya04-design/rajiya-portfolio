@@ -28,11 +28,3 @@ The layout takes ideas from [Antoine Wodniack's portfolio](https://wodniack.dev)
 ## Run it
 
 Open `index.html` in a browser.
-
-## Add a photo
-
-Put `photo.jpg` next to `index.html`, then replace the `RP` block with:
-
-```html
-<img class="photo" src="photo.jpg" alt="Rajiya Patan">
-```
