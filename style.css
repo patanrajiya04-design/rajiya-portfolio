@@ -1,124 +1,135 @@
+/* Black, grey and white. The light theme swaps these values. */
 :root {
-  --bg: #111111;
+  --bg: #0e0e0e;
   --text: #f2f2f2;
   --muted: #a8a8a8;
-  --line: #333333;
-  --accent: #d4d4d4;
-  --card: #f5f5f5;
-  --display: "Chakra Petch", sans-serif;
+  --line: #4a4a4a;
+  --display: "Big Shoulders Display", sans-serif;
+  --bar: 88px;
+}
+:root[data-theme="light"] {
+  --bg: #ededed;
+  --text: #111111;
+  --muted: #4d4d4d;
+  --line: #9a9a9a;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font: 17px/1.6 "Atkinson Hyperlegible", sans-serif; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
 
-body {
+/* The lines that give the page its depth sit behind everything */
+#depth { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; }
+
+/* Header strip made of boxes */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: var(--bar) 1fr 56px 56px;
+  height: var(--bar);
   background: var(--bg);
-  color: var(--text);
-  font: 17px/1.6 "Atkinson Hyperlegible", sans-serif;
+  border-bottom: 1px solid var(--line);
 }
+.bar > * { border-right: 1px solid var(--line); }
+.mark, .social a, #contrast { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.mark { font: 900 40px/1 var(--display); }
+.status { display: grid; grid-template-rows: 1fr 1fr; min-width: 0; font-size: 15px; line-height: 1.3; }
+.status p { display: flex; align-items: center; gap: 0.35em; padding: 0 16px; white-space: nowrap; overflow: hidden; }
+.status p + p { border-top: 1px solid var(--line); }
+.social { display: grid; grid-template-rows: 1fr 1fr; }
+.social a { font-weight: 700; }
+.social a + a { border-top: 1px solid var(--line); }
+#contrast { border: 0; background: none; color: inherit; cursor: pointer; }
+.mark:hover, .social a:hover, #contrast:hover { background: var(--text); color: var(--bg); }
 
-main {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: clamp(24px, 5vw, 64px);
-}
+/* First screen: her name, as large as the window allows */
+.hero { display: flex; align-items: center; justify-content: center; height: calc(100svh - var(--bar)); padding: 4vw; }
+.hero h1, .hero svg { width: 100%; height: 100%; }
+.hero text { font: 900 420px var(--display); fill: var(--text); }
+.hero text { animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.hero text + text { animation-delay: 0.12s; }
+@keyframes rise { from { opacity: 0; transform: translateY(80px); } }
 
-h1, h2, .name, .when, .project h3, .photo { font-family: var(--display); }
-h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.12; }
-h2 { font-size: 34px; margin: 72px 0 24px; }
-h3 { font-size: 22px; line-height: 1.3; }
+/* Everything else sits in one framed column */
+.frame { width: min(1040px, 100% - 32px); margin: 0 auto; background: var(--bg); border: 1px solid var(--line); border-bottom: 0; }
 
-a { color: var(--accent); }
-a:hover { color: #ffffff; }
-a:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
-
-/* Intro: the ID card sits beside the headline, and above it on a phone */
-.intro { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; }
-.pitch { flex: 1 1 320px; }
-.pitch > p { color: var(--muted); font-size: 20px; margin-top: 12px; }
-
-.card {
-  flex: 0 1 340px;
-  width: 100%;
-  overflow: hidden;
-  border-radius: 18px;
-  background: var(--card);
+h2 {
+  scroll-margin-top: var(--bar);
+  padding: 8px 24px;
+  background: var(--text);
   color: var(--bg);
+  font: 800 28px/1.2 var(--display);
 }
-.slot { background: var(--accent); padding: 14px 0 12px; }
-.slot span { display: block; width: 64px; height: 12px; margin: 0 auto; border-radius: 6px; background: var(--bg); }
+h3 { font: 800 30px/1.15 var(--display); }
+
+.about { display: flex; flex-wrap: wrap; align-items: center; gap: 40px; padding: 40px 24px; }
+.pitch { flex: 1 1 300px; }
+.pitch .big { font: 900 clamp(40px, 6vw, 68px)/1.02 var(--display); margin-bottom: 20px; }
+.pitch p + p { color: var(--muted); font-size: 19px; max-width: 46ch; }
+
+.card { flex: 0 1 320px; width: 100%; margin: 0 auto; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #f5f5f5; color: #111111; }
+.slot { padding: 14px 0 12px; background: #cfcfcf; }
+.slot span { display: block; width: 64px; height: 12px; margin: 0 auto; border-radius: 6px; background: #111111; }
 .card-body { padding: 24px; }
 .photo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 160px;
-  aspect-ratio: 4 / 5;
-  margin: 0 auto 18px;
-  object-fit: cover;
-  filter: grayscale(1);
-  background: #d9d9d9;
-  color: #333333;
-  font-size: 48px;
-  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  width: 150px; aspect-ratio: 4 / 5; margin: 0 auto 16px;
+  object-fit: cover; filter: grayscale(1);
+  background: #d9d9d9; color: #333333;
+  font: 900 56px var(--display);
 }
-.name { font-size: 30px; font-weight: 700; text-align: center; margin-bottom: 14px; }
-.card dl div {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 7px 0;
-  border-bottom: 1px solid #cccccc;
-  font-size: 15px;
-}
+.name { margin-bottom: 12px; text-align: center; font: 900 34px/1.1 var(--display); }
+.card dl div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-bottom: 1px solid #cccccc; font-size: 15px; }
 .card dt { color: #555555; }
 .card dd { font-weight: 700; text-align: right; }
 
-.buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
-.button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 24px;
-  border: 2px solid var(--accent);
-  text-decoration: none;
+.timeline { list-style: none; }
+.timeline li { display: flex; flex-wrap: wrap; border-top: 1px solid var(--line); }
+.timeline li:first-child { border-top: 0; }
+.timeline .when { flex: 1 0 220px; padding: 20px 24px; font: 800 30px/1.15 var(--display); border-right: 1px solid var(--line); }
+.timeline div { flex: 999 1 300px; padding: 20px 24px; }
+.timeline div p { color: var(--muted); max-width: 60ch; }
+
+.project { display: flex; flex-wrap: wrap; border-top: 1px solid var(--line); }
+.project:first-of-type { border-top: 0; }
+.project img { flex: 1 1 360px; width: 100%; min-width: 0; height: auto; align-self: center; padding: 24px; filter: grayscale(1); }
+.project div { flex: 1 1 320px; align-self: center; padding: 24px; }
+.project h3 { font-size: 48px; }
+.project p { margin-top: 10px; color: var(--muted); }
+.project .tech { color: var(--text); }
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+.links a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border: 1px solid var(--text); color: var(--text); text-decoration: none; }
+.links a:hover { background: var(--text); color: var(--bg); }
+
+.skills div { display: flex; flex-wrap: wrap; border-top: 1px solid var(--line); }
+.skills div:first-child { border-top: 0; }
+.skills dt { flex: 1 0 220px; padding: 14px 24px; font-weight: 700; border-right: 1px solid var(--line); }
+.skills dd { flex: 999 1 300px; padding: 14px 24px; color: var(--muted); }
+
+.certificates { list-style: none; }
+.certificates a { display: block; padding: 18px 24px; border-top: 1px solid var(--line); }
+.certificates li:first-child a { border-top: 0; }
+.certificates a:hover { background: var(--text); color: var(--bg); }
+
+footer a { display: block; padding: 48px 24px; border-top: 1px solid var(--line); text-align: center; text-decoration: none; font: 900 clamp(56px, 13vw, 140px)/1 var(--display); }
+footer a:hover { background: var(--text); color: var(--bg); }
+
+@media (max-width: 560px) {
+  :root { --bar: 72px; }
+  .bar { grid-template-columns: 60px 1fr 46px 46px; }
+  .status { font-size: 12px; }
+  .status p { padding: 0 8px; white-space: normal; }
+  .frame { width: calc(100% - 20px); }
+  /* The two columns stack, so drop the divider and the double gap */
+  .timeline .when, .skills dt { flex-basis: 100%; border-right: 0; padding-bottom: 0; }
+  .timeline div, .skills dd { padding-top: 4px; }
 }
-.button.solid { background: var(--accent); color: var(--bg); font-weight: 700; }
-.button.solid:hover { background: #ffffff; border-color: #ffffff; }
 
-.timeline { list-style: none; margin-left: 10px; }
-.timeline li { position: relative; padding: 0 0 36px 32px; border-left: 3px solid var(--accent); }
-.timeline li:last-child { padding-bottom: 0; }
-.timeline li::before {
-  content: "";
-  position: absolute;
-  left: -11px;
-  top: 4px;
-  width: 19px;
-  height: 19px;
-  border: 3px solid var(--accent);
-  background: var(--bg);
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero text { animation: none; }
 }
-.timeline p { color: var(--muted); max-width: 60ch; }
-.timeline .when { color: var(--accent); font-size: 18px; }
-
-.project {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 32px;
-  padding: 28px 0;
-  border-top: 1px solid var(--line);
-}
-.project img { flex: 0 1 360px; width: 100%; max-width: 360px; height: auto; border-radius: 8px; filter: grayscale(1); }
-.project > div { flex: 1 1 280px; }
-.project h3 { font-size: 28px; }
-.project p { color: var(--muted); margin-top: 8px; max-width: 60ch; }
-.project .tech { color: var(--accent); }
-.project .links { display: flex; gap: 24px; }
-.links a, .certificates a { display: inline-block; padding: 9px 0; }
-
-.skills div { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 14px 0; border-top: 1px solid var(--line); }
-.skills dt { flex: 0 0 180px; color: var(--muted); }
-.skills dd { flex: 1 1 260px; }
-
-.certificates { list-style: none; font-size: 18px; }

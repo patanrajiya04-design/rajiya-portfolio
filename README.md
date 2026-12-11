@@ -1,6 +1,6 @@
 # Rajiya Patan's portfolio
 
-My one-page portfolio, designed as a student ID card in black and grey.
+My one-page portfolio in black, grey and white: my name across the first screen, then my ID card, timeline and projects.
 
 Live site: https://rajiya-portfolio-chi.vercel.app
 
@@ -12,6 +12,8 @@ Recruiters should be able to see what I study, what I have built and how to reac
 
 ## What is on the page
 
+- A switch between dark and light that remembers your choice
+- Perspective lines that move as you scroll, and stay still if your device asks for less motion
 - An ID card with my course, specialisation and university
 - A timeline from joining KL University to graduation
 - Three live projects: Bunkmeter, Hostelsplit and Seniornotes
@@ -19,7 +21,9 @@ Recruiters should be able to see what I study, what I have built and how to reac
 
 ## Built with
 
-HTML and CSS. No JavaScript and no build step. Fonts come from Google Fonts.
+HTML, CSS and a short script in `script.js`. No libraries and no build step. Fonts come from Google Fonts.
+
+The layout takes ideas from [Antoine Wodniack's portfolio](https://wodniack.dev). The design and code here are my own.
 
 ## Run it
 

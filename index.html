@@ -9,61 +9,68 @@
   <meta property="og:description" content="Projects, internship, skills and certificates.">
   <link rel="icon" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Chakra+Petch:wght@600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Big+Shoulders+Display:wght@800;900&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <main>
-    <header class="intro">
-      <div class="card">
-        <div class="slot"><span></span></div>
-        <div class="card-body">
-          <div class="photo" aria-hidden="true">RP</div>
-          <p class="name">Rajiya Patan</p>
-          <dl>
-            <div><dt>Course</dt><dd>B.Tech CSIT</dd></div>
-            <div><dt>Specialisation</dt><dd>Cyber security</dd></div>
-            <div><dt>University</dt><dd>KL University</dd></div>
-            <div><dt>Valid</dt><dd>2023 to 2027</dd></div>
-          </dl>
-        </div>
-      </div>
-      <div class="pitch">
-        <h1>I learn how systems break, and build ones people use.</h1>
-        <p>Cyber security student with three live web apps and a Palo Alto virtual internship. Looking for a software or security internship.</p>
-        <p class="buttons">
-          <a class="button solid" href="https://www.linkedin.com/in/rajiya-patan-961b69364">Message me on LinkedIn</a>
-          <a class="button" href="https://github.com/patanrajiya04-design">See my GitHub</a>
-        </p>
-      </div>
-    </header>
+  <canvas id="depth" aria-hidden="true"></canvas>
 
-    <section>
-      <h2>Where I have been</h2>
-      <ol class="timeline">
-        <li>
-          <p class="when">2023</p>
-          <h3>Joined KL University</h3>
-          <p>B.Tech in Computer Science and Information Technology, cyber security. CGPA 8.07 out of 10.</p>
-        </li>
-        <li>
-          <p class="when">July to September 2025</p>
-          <h3>Cybersecurity intern</h3>
-          <p>Palo Alto cybersecurity virtual internship through EduSkills and AICTE. Hands-on training in threat detection, network security and incident response.</p>
-        </li>
-        <li>
-          <p class="when">2026</p>
-          <h3>Shipped three web apps</h3>
-          <p>Bunkmeter, Hostelsplit and Seniornotes, all live and open source.</p>
-        </li>
-        <li>
-          <p class="when">2027</p>
-          <h3>Graduation</h3>
-        </li>
-      </ol>
+  <header class="bar">
+    <a class="mark" href="#top" aria-label="Rajiya Patan, back to top">RP</a>
+    <div class="status">
+      <p>Cyber security student, KL University</p>
+      <p>Open to internships. <a href="https://www.linkedin.com/in/rajiya-patan-961b69364">Message me</a></p>
+    </div>
+    <nav class="social">
+      <a href="https://github.com/patanrajiya04-design" aria-label="GitHub">gh</a>
+      <a href="https://www.linkedin.com/in/rajiya-patan-961b69364" aria-label="LinkedIn">in</a>
+    </nav>
+    <button id="contrast" type="button" aria-label="Switch between dark and light" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor"/></svg>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1>
+        <svg viewBox="0 0 1000 800" role="img" aria-label="Rajiya Patan">
+          <text x="0" y="372" textLength="1000" lengthAdjust="spacingAndGlyphs">RAJIYA</text>
+          <text x="0" y="772" textLength="1000" lengthAdjust="spacingAndGlyphs">PATAN</text>
+        </svg>
+      </h1>
     </section>
 
-    <section>
+    <div class="frame">
+      <h2>About</h2>
+      <section class="about">
+        <div class="card">
+          <div class="slot"><span></span></div>
+          <div class="card-body">
+            <div class="photo" aria-hidden="true">RP</div>
+            <p class="name">Rajiya Patan</p>
+            <dl>
+              <div><dt>Course</dt><dd>B.Tech CSIT</dd></div>
+              <div><dt>Specialisation</dt><dd>Cyber security</dd></div>
+              <div><dt>University</dt><dd>KL University</dd></div>
+              <div><dt>Valid</dt><dd>2023 to 2027</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="pitch">
+          <p class="big">I learn how systems break, and build ones people use.</p>
+          <p>Cyber security student with three live web apps and a Palo Alto virtual internship. Looking for a software or security internship.</p>
+        </div>
+      </section>
+
+      <h2>Where I have been</h2>
+      <ol class="timeline">
+        <li><p class="when">2023</p><div><h3>Joined KL University</h3><p>B.Tech in Computer Science and Information Technology, cyber security. CGPA 8.07 out of 10.</p></div></li>
+        <li><p class="when">July to Sep 2025</p><div><h3>Cybersecurity intern</h3><p>Palo Alto cybersecurity virtual internship through EduSkills and AICTE. Hands-on training in threat detection, network security and incident response.</p></div></li>
+        <li><p class="when">2026</p><div><h3>Shipped three web apps</h3><p>Bunkmeter, Hostelsplit and Seniornotes, all live and open source.</p></div></li>
+        <li><p class="when">2027</p><div><h3>Graduation</h3></div></li>
+      </ol>
+
       <h2>What I built</h2>
       <article class="project">
         <img src="images/shot-bunkmeter.png" alt="Bunkmeter screen" width="1000" height="750" loading="lazy">
@@ -71,7 +78,7 @@
           <h3>Bunkmeter</h3>
           <p>Shows how many classes you can miss and still stay above your attendance target.</p>
           <p class="tech">HTML, CSS, JavaScript</p>
-          <p class="links"><a href="https://bunkmeter-teal.vercel.app">Open the app</a> <a href="https://github.com/patanrajiya04-design/bunkmeter">Read the code</a></p>
+          <p class="links"><a href="https://bunkmeter-teal.vercel.app">Open the app</a><a href="https://github.com/patanrajiya04-design/bunkmeter">Read the code</a></p>
         </div>
       </article>
       <article class="project">
@@ -80,7 +87,7 @@
           <h3>Hostelsplit</h3>
           <p>Splits shared hostel expenses and works out who pays whom to settle up.</p>
           <p class="tech">React, Vite, Firebase</p>
-          <p class="links"><a href="https://hostelsplit-seven.vercel.app">Open the app</a> <a href="https://github.com/patanrajiya04-design/hostelsplit">Read the code</a></p>
+          <p class="links"><a href="https://hostelsplit-seven.vercel.app">Open the app</a><a href="https://github.com/patanrajiya04-design/hostelsplit">Read the code</a></p>
         </div>
       </article>
       <article class="project">
@@ -89,12 +96,10 @@
           <h3>Seniornotes</h3>
           <p>Seniors share interview experiences and subject tips. Juniors filter them by company, branch and year.</p>
           <p class="tech">React, Vite, Firebase</p>
-          <p class="links"><a href="https://seniornotes-seven.vercel.app">Open the app</a> <a href="https://github.com/patanrajiya04-design/seniornotes">Read the code</a></p>
+          <p class="links"><a href="https://seniornotes-seven.vercel.app">Open the app</a><a href="https://github.com/patanrajiya04-design/seniornotes">Read the code</a></p>
         </div>
       </article>
-    </section>
 
-    <section>
       <h2>Skills</h2>
       <dl class="skills">
         <div><dt>Languages</dt><dd>Java, Python, C, JavaScript, SQL, HTML, CSS</dd></div>
@@ -103,15 +108,17 @@
         <div><dt>Security</dt><dd>Network security, cryptography, threat detection, incident response, Kali Linux</dd></div>
         <div><dt>Tools</dt><dd>Git, GitHub, Docker, Jenkins, VS Code</dd></div>
       </dl>
-    </section>
 
-    <section>
       <h2>Certificates</h2>
       <ul class="certificates">
         <li><a href="https://coursera.org/share/c282fc8012740b8f5f4137d7b6597f5c">Fundamentals of Network Security and Cryptography, Coursera</a></li>
         <li><a href="https://coursera.org/share/421b39121e371e8bd0c2e2e948295c15">Introduction to Front-End Development, Coursera</a></li>
       </ul>
-    </section>
+
+      <footer>
+        <a href="https://www.linkedin.com/in/rajiya-patan-961b69364">Say hello</a>
+      </footer>
+    </div>
   </main>
 </body>
 </html>
