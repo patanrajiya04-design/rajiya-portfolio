@@ -17,6 +17,7 @@ Recruiters should be able to see what I study, what I have built and how to reac
 - An ID card with my course, specialisation and university
 - A timeline from joining KL University to graduation
 - Five live projects: PhishGuard, CivicX, Bunkmeter, Hostelsplit and Seniornotes
+- Home SOC Lab: a Wazuh security lab with five custom rules (write-up at home-soc-lab.vercel.app)
 - My skills and two Coursera certificates
 
 ## Built with
