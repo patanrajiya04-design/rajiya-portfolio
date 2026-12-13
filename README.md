@@ -16,7 +16,7 @@ Recruiters should be able to see what I study, what I have built and how to reac
 - Perspective lines that move as you scroll, and stay still if your device asks for less motion
 - An ID card with my course, specialisation and university
 - A timeline from joining KL University to graduation
-- Four live projects: CivicX, Bunkmeter, Hostelsplit and Seniornotes
+- Five live projects: PhishGuard, CivicX, Bunkmeter, Hostelsplit and Seniornotes
 - My skills and two Coursera certificates
 
 ## Built with
